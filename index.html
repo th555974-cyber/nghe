@@ -1,0 +1,578 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Một ngày làm nhân viên truyền thông</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #0b1020;
+      color: #f5f7ff;
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #28304b;
+      background: #10172b;
+    }
+
+    .logo {
+      font-weight: bold;
+      color: #a99aff;
+      letter-spacing: 1px;
+    }
+
+    .tag {
+      color: #c7cde2;
+      font-size: 13px;
+    }
+
+    main {
+      width: 88%;
+      max-width: 1100px;
+      margin: 35px auto;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 44px);
+      line-height: 1.2;
+      margin-bottom: 15px;
+    }
+
+    .hero h1 span {
+      color: #a99aff;
+    }
+
+    .hero p {
+      color: #b9c2dc;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .player {
+      background: #151d35;
+      border: 1px solid #303958;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 35px;
+    }
+
+    .screen {
+      min-height: 340px;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 25px;
+      background:
+        radial-gradient(ellipse at top, #493b8b, transparent 65%),
+        linear-gradient(135deg, #172d50, #101326 75%);
+      transition: background 0.4s;
+    }
+
+    .scene-number {
+      font-size: 13px;
+      color: #d2caff;
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+    }
+
+    .scene-icon {
+      font-size: 65px;
+      margin-bottom: 12px;
+    }
+
+    .screen h2 {
+      font-size: clamp(22px, 4vw, 34px);
+      margin-bottom: 10px;
+    }
+
+    .screen p {
+      max-width: 620px;
+      color: #d4dbef;
+    }
+
+    .player-controls {
+      padding: 20px;
+    }
+
+    .progress {
+      width: 100%;
+      height: 6px;
+      background: #343d5b;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    #progressFill {
+      width: 0%;
+      height: 100%;
+      background: #a99aff;
+      transition: width 0.3s;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 20px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    .primary {
+      background: #a99aff;
+      color: #11142a;
+    }
+
+    .secondary {
+      background: #27314f;
+      color: white;
+    }
+
+    .section-title {
+      margin: 38px 0 18px;
+      font-size: 25px;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .scene-card {
+      background: #151d35;
+      border: 1px solid #2d3757;
+      border-radius: 14px;
+      padding: 18px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .scene-card:hover,
+    .scene-card.active {
+      border-color: #a99aff;
+      background: #202747;
+    }
+
+    .scene-card .time {
+      font-size: 13px;
+      color: #b8aaff;
+      margin-bottom: 7px;
+    }
+
+    .scene-card h3 {
+      font-size: 17px;
+      margin-bottom: 7px;
+    }
+
+    .scene-card p {
+      color: #b9c2dc;
+      font-size: 14px;
+    }
+
+    .details {
+      margin-top: 25px;
+      padding: 25px;
+      background: #151d35;
+      border-radius: 15px;
+      border: 1px solid #303958;
+    }
+
+    .details h3 {
+      color: #c2b7ff;
+      margin-bottom: 12px;
+    }
+
+    .details p {
+      margin-bottom: 12px;
+      color: #d4dbef;
+    }
+
+    .skill {
+      display: inline-block;
+      padding: 6px 10px;
+      background: #29264d;
+      color: #d2caff;
+      border-radius: 20px;
+      font-size: 12px;
+      margin: 4px 4px 0 0;
+    }
+
+    .notice {
+      margin-top: 25px;
+      padding: 15px;
+      background: #18263a;
+      border-left: 4px solid #78d8b1;
+      color: #c9d8e8;
+      border-radius: 7px;
+      font-size: 13px;
+    }
+
+    footer {
+      text-align: center;
+      color: #9ca8c6;
+      padding: 35px 15px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        padding: 18px 5%;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      main {
+        width: 92%;
+        margin-top: 25px;
+      }
+
+      .timeline {
+        grid-template-columns: 1fr;
+      }
+
+      .screen {
+        min-height: 260px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">✦ STARWAVE ENTERTAINMENT</div>
+  <div class="tag">TRẢI NGHIỆM NGHỀ NGHIỆP</div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Một ngày làm <span>nhân viên truyền thông</span></h1>
+    <p>
+      Theo chân Minh Anh khám phá hậu trường của một công ty giải trí,
+      từ lên ý tưởng, sản xuất nội dung đến phân tích hiệu quả truyền thông.
+    </p>
+  </section>
+
+  <section class="player">
+    <div class="screen" id="screen">
+      <div class="scene-number" id="sceneNumber">SCENE 01 / 08</div>
+      <div class="scene-icon" id="sceneIcon">🏢</div>
+      <h2 id="sceneTitle">Bắt đầu ngày mới</h2>
+      <p id="sceneDescription">
+        Chào mừng bạn đến với StarWave Entertainment!
+      </p>
+    </div>
+
+    <div class="player-controls">
+      <div class="progress">
+        <div id="progressFill"></div>
+      </div>
+
+      <div class="buttons">
+        <button class="secondary" id="prevBtn">← Cảnh trước</button>
+        <button class="primary" id="playBtn">▶ Phát hành trình</button>
+        <button class="secondary" id="nextBtn">Cảnh tiếp →</button>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="section-title">Lịch trình trong ngày</h2>
+  <section class="timeline" id="timeline"></section>
+
+  <section class="details">
+    <h3 id="detailTitle">Bạn sẽ học được gì?</h3>
+    <p id="detailDescription">
+      Chọn một cảnh để khám phá nhiệm vụ và kỹ năng nghề nghiệp.
+    </p>
+    <p><strong>Kỹ năng:</strong></p>
+    <div id="skills"></div>
+    <p style="margin-top:18px">
+      <strong>Lời thuyết minh:</strong>
+    </p>
+    <p id="narration"></p>
+    <div class="buttons" style="justify-content:flex-start">
+      <button class="secondary" id="speakBtn">🔊 Đọc lời thuyết minh</button>
+      <button class="secondary" id="stopVoiceBtn">■ Dừng giọng đọc</button>
+    </div>
+  </section>
+
+  <h2 class="section-title">Những điều nghề truyền thông mang lại</h2>
+  <section class="timeline">
+    <article class="scene-card">
+      <h3>💡 Sáng tạo</h3>
+      <p>Biến ý tưởng thành nội dung hấp dẫn, hữu ích và phù hợp với khán giả.</p>
+    </article>
+    <article class="scene-card">
+      <h3>🤝 Hợp tác</h3>
+      <p>Phối hợp cùng đồng nghiệp để hoàn thành dự án chung.</p>
+    </article>
+    <article class="scene-card">
+      <h3>📊 Tư duy dữ liệu</h3>
+      <p>Đọc số liệu và đánh giá kết quả thay vì chỉ dựa vào cảm tính.</p>
+    </article>
+    <article class="scene-card">
+      <h3>🛡️ Trách nhiệm</h3>
+      <p>Kiểm chứng thông tin, tôn trọng bản quyền và bảo vệ quyền riêng tư.</p>
+    </article>
+  </section>
+
+  <div class="notice">
+    Lưu ý: Đây là dự án giả tưởng phục vụ giáo dục. Các nhân vật,
+    công ty, chiến dịch và số liệu đều được tạo ra để minh họa.
+    Phần trình chiếu hiện sử dụng cảnh đồ họa và lời thuyết minh,
+    chưa phải video MP4 được dựng sẵn.
+  </div>
+</main>
+
+<footer>
+  STARWAVE ENTERTAINMENT · KHÁM PHÁ NGHỀ NGHIỆP BẰNG SỰ SÁNG TẠO
+</footer>
+
+<script>
+  const scenes = [
+    {
+      time: "08:00",
+      icon: "🏢",
+      title: "Bắt đầu ngày mới",
+      short: "Đến văn phòng, xem lịch và chuẩn bị công việc.",
+      description: "Minh Anh đến StarWave Entertainment, kiểm tra lịch làm việc và sắp xếp nhiệm vụ trong ngày.",
+      narration: "Xin chào! Hôm nay, chúng ta sẽ khám phá một ngày làm việc giả tưởng của nhân viên truyền thông tại StarWave Entertainment. Công việc này không chỉ là đăng bài mà còn đòi hỏi khả năng tổ chức và phối hợp.",
+      skills: ["Quản lý thời gian", "Tổ chức công việc"]
+    },
+    {
+      time: "08:30",
+      icon: "💡",
+      title: "Họp nhóm và lên ý tưởng",
+      short: "Thảo luận chiến dịch Tỏa Sáng Theo Cách Của Bạn.",
+      description: "Minh Anh cùng nhóm xây dựng ý tưởng cho chiến dịch khuyến khích học sinh phát triển thế mạnh.",
+      narration: "Trong cuộc họp, mỗi thành viên đóng góp ý tưởng và lắng nghe ý kiến của người khác. Một chiến dịch tốt cần mục tiêu rõ ràng, thông điệp tích cực và phù hợp với người xem.",
+      skills: ["Sáng tạo", "Giao tiếp", "Làm việc nhóm"]
+    },
+    {
+      time: "09:30",
+      icon: "✍️",
+      title: "Nghiên cứu và viết nội dung",
+      short: "Xác định khán giả, thông điệp và kiểm tra thông tin.",
+      description: "Nhân vật viết bản nháp bài đăng, xác định đối tượng khán giả và kiểm chứng các thông tin cần thiết.",
+      narration: "Trước khi viết nội dung, nhân viên truyền thông phải hiểu người xem là ai và điều gì thực sự có ích với họ. Thông tin cần rõ ràng, chính xác và không gây hiểu lầm.",
+      skills: ["Viết nội dung", "Kiểm chứng thông tin", "Tư duy phản biện"]
+    },
+    {
+      time: "10:45",
+      icon: "🎥",
+      title: "Sản xuất video tại studio",
+      short: "Chuẩn bị kịch bản, ánh sáng và hình ảnh.",
+      description: "Nhóm phối hợp kiểm tra kịch bản, bố trí máy quay và thực hiện một video ngắn cho chiến dịch.",
+      narration: "Một video thường là sản phẩm của nhiều người. Nhân viên truyền thông phối hợp với nhóm quay dựng để bảo đảm hình ảnh, âm thanh và nội dung thống nhất.",
+      skills: ["Lập kế hoạch", "Sản xuất nội dung", "Phối hợp"]
+    },
+    {
+      time: "13:30",
+      icon: "📱",
+      title: "Thiết kế và quản lý bài đăng",
+      short: "Hoàn thiện hình ảnh, chú thích và lịch đăng.",
+      description: "Minh Anh kiểm tra bản thiết kế, sửa câu chữ và chuẩn bị nội dung theo lịch đăng đã thống nhất.",
+      narration: "Trước khi xuất bản, nhóm kiểm tra chính tả, thông điệp và quyền sử dụng hình ảnh. Cách trình bày hấp dẫn cần đi cùng sự chính xác và trách nhiệm.",
+      skills: ["Biên tập", "Thẩm mỹ", "Đạo đức truyền thông"]
+    },
+    {
+      time: "14:45",
+      icon: "📊",
+      title: "Phân tích số liệu truyền thông",
+      short: "Theo dõi lượt xem, tương tác và phản hồi.",
+      description: "Nhân vật xem bảng thống kê giả tưởng để đánh giá mức độ tiếp cận và tìm hướng cải thiện nội dung.",
+      narration: "Lượt xem, lượt thích và lượt chia sẻ giúp nhóm hiểu cách khán giả phản hồi. Tuy nhiên, chất lượng thông tin và giá trị mà nội dung mang lại cũng quan trọng không kém.",
+      skills: ["Phân tích dữ liệu", "Tư duy logic", "Đánh giá hiệu quả"]
+    },
+    {
+      time: "15:45",
+      icon: "🔎",
+      title: "Kiểm tra và giải quyết vấn đề",
+      short: "Xử lý hình ảnh chưa xác nhận quyền sử dụng.",
+      description: "Nhóm phát hiện một hình ảnh chưa rõ bản quyền và chủ động thay thế bằng tư liệu được phép sử dụng.",
+      narration: "Người làm truyền thông cần biết phát hiện vấn đề và xử lý một cách trung thực. Tôn trọng bản quyền giúp bảo vệ người sáng tạo và nâng cao độ tin cậy của sản phẩm.",
+      skills: ["Giải quyết vấn đề", "Trách nhiệm", "Tôn trọng bản quyền"]
+    },
+    {
+      time: "16:45",
+      icon: "🌇",
+      title: "Tổng kết ngày làm việc",
+      short: "Hoàn thiện báo cáo và lên kế hoạch tiếp theo.",
+      description: "Minh Anh cập nhật tiến độ, ghi lại bài học và chuẩn bị nhiệm vụ cho ngày hôm sau.",
+      narration: "Sau một ngày làm việc, Minh Anh hiểu rằng nghề truyền thông cần sự sáng tạo, khả năng hợp tác, tính cẩn thận và tinh thần học hỏi liên tục. Đây là những kỹ năng học sinh có thể bắt đầu rèn luyện ngay hôm nay.",
+      skills: ["Tự đánh giá", "Quản lý thời gian", "Học hỏi liên tục"]
+    }
+  ];
+
+  let current = 0;
+  let timer = null;
+
+  const $ = id => document.getElementById(id);
+
+  function renderTimeline() {
+    $("timeline").innerHTML = scenes.map((scene, index) => `
+      <article
+        class="scene-card ${index === current ? "active" : ""}"
+        data-index="${index}"
+        tabindex="0"
+        role="button"
+        aria-label="Xem cảnh ${index + 1}: ${scene.title}"
+      >
+        <div class="time">${scene.time} · CẢNH ${String(index + 1).padStart(2, "0")}</div>
+        <h3>${scene.icon} ${scene.title}</h3>
+        <p>${scene.short}</p>
+      </article>
+    `).join("");
+
+    document.querySelectorAll("#timeline [data-index]").forEach(card => {
+      const selectScene = () => {
+        stopPlayback();
+        showScene(Number(card.dataset.index));
+      };
+
+      card.addEventListener("click", selectScene);
+      card.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          selectScene();
+        }
+      });
+    });
+  }
+
+  function showScene(index) {
+    current = (index + scenes.length) % scenes.length;
+    const scene = scenes[current];
+
+    $("sceneNumber").textContent =
+      `SCENE ${String(current + 1).padStart(2, "0")} / ${scenes.length}`;
+    $("sceneIcon").textContent = scene.icon;
+    $("sceneTitle").textContent = scene.title;
+    $("sceneDescription").textContent = scene.description;
+
+    $("detailTitle").textContent = `${scene.time} — ${scene.title}`;
+    $("detailDescription").textContent = scene.description;
+    $("narration").textContent = scene.narration;
+
+    $("skills").innerHTML = scene.skills.map(skill =>
+      `<span class="skill">${skill}</span>`
+    ).join("");
+
+    $("progressFill").style.width =
+      `${((current + 1) / scenes.length) * 100}%`;
+
+    renderTimeline();
+  }
+
+  function stopPlayback() {
+    if (timer !== null) {
+      clearInterval(timer);
+      timer = null;
+    }
+
+    $("playBtn").textContent = "▶ Phát hành trình";
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
+  $("prevBtn").addEventListener("click", () => {
+    stopPlayback();
+    showScene(current - 1);
+  });
+
+  $("nextBtn").addEventListener("click", () => {
+    stopPlayback();
+    showScene(current + 1);
+  });
+
+  $("playBtn").addEventListener("click", () => {
+    if (timer !== null) {
+      stopPlayback();
+      return;
+    }
+
+    if (current === scenes.length - 1) {
+      showScene(0);
+    }
+
+    $("playBtn").textContent = "⏸ Tạm dừng";
+
+    timer = setInterval(() => {
+      if (current >= scenes.length - 1) {
+        stopPlayback();
+        return;
+      }
+
+      showScene(current + 1);
+    }, 6000);
+  });
+
+  $("speakBtn").addEventListener("click", () => {
+    if (!("speechSynthesis" in window)) {
+      alert("Trình duyệt chưa hỗ trợ đọc văn bản tự động.");
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(
+      scenes[current].narration
+    );
+
+    utterance.lang = "vi-VN";
+    utterance.rate = 0.92;
+    utterance.pitch = 1;
+
+    window.speechSynthesis.speak(utterance);
+  });
+
+  $("stopVoiceBtn").addEventListener("click", () => {
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+  });
+
+  showScene(0);
+</script>
+
+</body>
+</html>
